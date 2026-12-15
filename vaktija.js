@@ -3,7 +3,7 @@
    Ovu datoteku mijenjamo jednom godišnje. / Diese Datei wird einmal im Jahr ersetzt.
    ===================================================================== */
 
-/* verzija: 2026-11-26.2 – bei Änderungen am Design hochzählen, dann lädt der Fernseher neu */
+/* verzija: 2026-12-15.1 – bei Änderungen am Design hochzählen, dann lädt der Fernseher neu */
 var POSTAVKE = {
   /* Lagana verzija za slabije uređaje: true = manje efekata (ako slika trza).
      Leichte Version für schwache Boxen: true = weniger Effekte (falls es ruckelt). */
@@ -40,14 +40,16 @@ var POSTAVKE = {
 
   /* Prijevod hutbe uživo (TEST): imam otvori .../vaktija-eupen/hutba/ na mobitelu.
      Live-Übersetzung der Predigt (TEST): Imam öffnet .../vaktija-eupen/hutba/ am Handy.
-     lozinka = Passwort für die Handy-Seite, kanal = Name der Verbindung Handy -> Fernseher */
+     lozinkaHash = Prüfwert des Passworts für die Handy-Seite, kanal = Name der Verbindung Handy -> Fernseher */
   /* Jacija najranije u 19:00 (ezan). Ako je po takvimu kasnije od 19:00, vrijedi takvim. Namaz = ezan + ikametNakon.
      Ischa frühestens um 19:00 (Ezan). Ist sie laut Takvim später als 19:00, gilt der Takvim. Gebet = Ezan + ikametNakon. */
   jacijaFiksno: { vrijeme: "19:00" },
 
   hutbaPrijevod: {
     ukljuceno: true,
-    lozinka: "123",
+    /* Passwort nur als Prüfwert (PBKDF2-SHA256, 100000 Runden), nicht im Klartext. Neues Passwort setzen: Claude Bescheid sagen. */
+    lozinkaSol: "e6b62ea24459936ab79d0498ad9db3cb",
+    lozinkaHash: "81b78d3fac482fa4e5193aaa500545a78d716288f0653831163512c1696f1f2b",
     kanal: "ekc-elif-eupen-hutba-q7m4x2"
   },
 

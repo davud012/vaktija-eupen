@@ -157,7 +157,7 @@
       <img class="logo" src="../slike/logo-mittel.png" alt="">
       <h1 data-t="naslov"></h1>
       <form id="forma-lozinke" autocomplete="off">
-        <input id="lozinka" type="password" inputmode="numeric">
+        <input id="lozinka" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
         <br><button class="dugme" type="submit" data-t="udji"></button>
       </form>
       <div class="greska-lozinke" id="greska-lozinke"></div>
@@ -302,7 +302,24 @@
 (function () {
   "use strict";
   var P = (window.POSTAVKE && POSTAVKE.hutbaPrijevod) || {};
-  var LOZINKA = String(P.lozinka || "123");
+  // Lozinka se ne čuva kao tekst, samo kao kontrolna vrijednost (PBKDF2) / Passwort steht nicht im Klartext, nur als Prüfwert (PBKDF2)
+  function provjeriLozinku(unos, cb) {
+    var sub = window.crypto && (window.crypto.subtle || window.crypto.webkitSubtle);
+    if (!sub || !P.lozinkaHash || !P.lozinkaSol) { cb(false, true); return; }
+    function uBajte(x) { var a = new Uint8Array(x.length), i; for (i = 0; i < x.length; i++) a[i] = x.charCodeAt(i); return a; }
+    var sol = new Uint8Array(P.lozinkaSol.length / 2), i;
+    for (i = 0; i < sol.length; i++) sol[i] = parseInt(P.lozinkaSol.substr(i * 2, 2), 16);
+    var utf8 = unescape(encodeURIComponent(unos));
+    try {
+      sub.importKey("raw", uBajte(utf8), "PBKDF2", false, ["deriveBits"]).then(function (k) {
+        return sub.deriveBits({ name: "PBKDF2", salt: sol, iterations: 100000, hash: "SHA-256" }, k, 256);
+      }).then(function (bits) {
+        var b = new Uint8Array(bits), hex = "", j;
+        for (j = 0; j < b.length; j++) hex += ("0" + b[j].toString(16)).slice(-2);
+        cb(hex === P.lozinkaHash, false);
+      }, function () { cb(false, true); });
+    } catch (e) { cb(false, true); }
+  }
   var KANAL = P.kanal || "ekc-elif-eupen-hutba";
   var MODEL = "claude-opus-5-5";
   function $(id) { return document.getElementById(id); }
@@ -532,9 +549,10 @@
   // Prijava samo sa lozinkom iz vaktija.js / Anmeldung nur mit dem Passwort aus vaktija.js
   $("forma-lozinke").addEventListener("submit", function (e) {
     e.preventDefault();
-    if ($("lozinka").value.trim() === LOZINKA) {
-      pisiTiho("hutba-prijava", "da"); $("greska-lozinke").textContent = ""; otvori();
-    } else { $("greska-lozinke").textContent = t("pogresna"); $("lozinka").select(); }
+    provjeriLozinku($("lozinka").value.trim(), function (ok, greska) {
+      if (ok) { pisiTiho("hutba-prijava", "da"); $("greska-lozinke").textContent = ""; otvori(); }
+      else { $("greska-lozinke").textContent = greska ? "⚠ HTTPS / crypto" : t("pogresna"); $("lozinka").select(); }
+    });
   });
   $("odjava").addEventListener("click", function () {
     if (!confirm(t("odjavaPitanje"))) return;
@@ -2253,7 +2271,7 @@
   ucitajPostavkeUFormu();
   prevediStranicu();
   povezi();
-  if (citaj("hutba-prijava") === "da" || citaj("hutba-prijava") === LOZINKA) { pisiTiho("hutba-prijava", "da"); otvori(); }
+  if (citaj("hutba-prijava") === "da") { otvori(); }
   else setTimeout(function () { $("lozinka").focus(); }, 300);
 })();
 </script>

@@ -82,7 +82,7 @@ Tipps von unterwegs:
 
 ## Hutba-Übersetzung live (TEST-Version, seit 1.11.2026)
 
-- Handy-Seite: **https://davud012.github.io/vaktija-eupen/hutba/**, Passwort **123** (in `vaktija.js` unter `hutbaPrijevod.lozinka` änderbar)
+- Handy-Seite: **https://davud012.github.io/vaktija-eupen/hutba/**, Passwort: siehe Besitzer (steht nicht mehr im Code, nur als Prüfwert in `vaktija.js` unter `hutbaPrijevod.lozinkaHash`)
 - Ablauf: Knopf **„Auf Fernseher übertragen“** → Fernseher zeigt die Übersetzung. Dann **Mikrofon** drücken und sprechen. Am Ende Mikrofon aus und Knopf **„Beenden“**. Ist das Mikrofon 15 Minuten aus, geht der Fernseher von selbst zurück. Mikrofon ohne Fernseher geht auch (Übersetzung nur am Handy). Auf dem Fernseher steht **nur Deutsch**, ohne den bosnischen Text (Wunsch des Nutzers).
 - Handy-Seite einsprachig: oben rechts **DE / BS / FR** umschalten (wird gemerkt)
 - Roter Knopf **„Hutba beenden“** (erscheint, sobald Fernseher oder Mikrofon läuft) beendet Mikrofon und Fernseher zusammen
@@ -399,3 +399,9 @@ Wer die Seite neu öffnet (oder noch nichts selbst geändert hat), bekommt jetzt
 - Die frühere einmalige Umstellung auf „Nur arabische Schrift“ (`hutba-v6`) ist entfernt; neuer Standard ist „+ Übersetzung“, ausdrücklich gewähltes „Nur Schrift“ bleibt.
 - **API-Schlüssel sind nie Standard** (öffentliches Repo!). Sie bleiben nur auf dem jeweiligen Handy. Ohne Gemini-Schlüssel und ohne eigene Wahl nimmt die Seite automatisch die Browser-Spracherkennung (wenn der Browser sie hat), statt zu blockieren.
 - Getestet: neues Handy bekommt die Standardwerte, selbst gewählte Werte bleiben.
+
+### Nachtrag 2026-12-15: Passwort nicht mehr im Klartext (Version 2026-12-15.1)
+- `vaktija.js` enthält kein Passwort mehr, nur `lozinkaSol` + `lozinkaHash` (PBKDF2-SHA256, 100000 Runden). Die Hutba-Seite berechnet den Hash aus der Eingabe (Web Crypto) und vergleicht.
+- Das alte Passwort „123“ steht weiterhin in der öffentlichen Git-Geschichte und wurde deshalb **ersetzt** (neues, zufälliges Passwort, dem Besitzer im Chat mitgeteilt, nicht im Repo). Bereits angemeldete Handys bleiben angemeldet.
+- Neues Passwort setzen: Claude Bescheid sagen (Hash neu berechnen).
+- **Grenzen:** Das ist eine Hürde für die Anmeldeseite, kein Server-Schutz. Der Kanalname (`kanal`) steht weiter im öffentlichen Code, weil auch der Fernseher ihn braucht; wer ihn kennt, könnte Text an den Fernseher senden. Echter Schutz: eigener Server mit Anmeldung. API-Schlüssel stehen nie im Code.
