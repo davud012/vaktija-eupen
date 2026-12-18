@@ -405,3 +405,13 @@ Wer die Seite neu öffnet (oder noch nichts selbst geändert hat), bekommt jetzt
 - Das alte Passwort „123“ steht weiterhin in der öffentlichen Git-Geschichte und wurde deshalb **ersetzt** (neues, zufälliges Passwort, dem Besitzer im Chat mitgeteilt, nicht im Repo). Bereits angemeldete Handys bleiben angemeldet.
 - Neues Passwort setzen: Claude Bescheid sagen (Hash neu berechnen).
 - **Grenzen:** Das ist eine Hürde für die Anmeldeseite, kein Server-Schutz. Der Kanalname (`kanal`) steht weiter im öffentlichen Code, weil auch der Fernseher ihn braucht; wer ihn kennt, könnte Text an den Fernseher senden. Echter Schutz: eigener Server mit Anmeldung. API-Schlüssel stehen nie im Code.
+
+## Nachtrag – Takvim 2027 eingetragen (18.12.2026)
+
+- Alle Gebetszeiten für **2027** (Takvim „Kalendar Belgija – Eupen", Jan–Dez) wurden von den Fotos der Monatstabellen abgelesen und in `vaktija.js` eingetragen. Die bisherigen Beispielwerte für 2027 sind ersetzt.
+- **Alles vor dem 18. Dezember 2026 wurde gelöscht** (nur noch 18.12.2026 – 31.12.2027 in der Datei, 379 Tage).
+- `PROVJERENO` ist jetzt `18.12.2026 – 31.12.2027`: für diesen ganzen Zeitraum erscheint kein „PRIMJER"-Hinweis mehr.
+- Sommerzeit: 28.03.2027 (Zeitumstellung, Werte wie im Takvim) und 31.10.2027 (zurück auf Winterzeit).
+- Kontrolle der abgelesenen Werte: Ramazan-Blatt (8.2.–8.3.2027) stimmt in allen Spalten überein; Dez. 2027 (18.–31.) ist identisch mit dem echten Dez. 2026; Tag-zu-Tag-Verlauf ohne Ausreißer. Trotzdem: bitte stichprobenartig mit dem gedruckten Takvim vergleichen.
+- Version: 2026-12-18.1 (der Fernseher lädt automatisch neu).
+- Für 2028: im Dezember 2027 neuen Takvim eintragen (Datei sonst ab 1.1.2028 ohne Daten).
